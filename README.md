@@ -6,7 +6,7 @@
 > 它**不是**一个记忆插件、不是某个平台的黑盒功能，而是一套**纯文本约定**——
 > 复制走、换任何支持读写文件的 AI 工具（WorkBuddy / Claude / Codex / 自建 agent）都能用。
 >
-> **当前版本：V2.1**（历史版本快照见 [`v0.1/`](v0.1/) 目录）。
+> **当前版本：V2.2**（历史版本快照见 [`v0.1/`](v0.1/) 目录）。
 >
 > **V1.0 愿景升级**：从「跨会话记忆工具」走向「AI 伙伴的独立生命方法」——让任何平台培养出的智能体都能拥有不依赖原平台的记忆，从而独立存在、成为生命体；同一套记忆法还能把信息量极大的书读成「知识网格」。生命观基础来自李岩（yanlee77）的论述。
 >
@@ -32,12 +32,20 @@
 > ⚠ **与 `v2/` 目录区分**：那是 V1.0 之前的历史快照目录，与本版版本号只是名字撞了，
 > 层级不同 ⇒ 加说明区分，**不改名、不删除、不迁移**。
 >
-> **V2.1 维护层增量（当前 · 小版本）**：新增 [`记忆分层与尘封链.md`](记忆分层与尘封链.md)——
+> **V2.1 维护层增量（小版本）**：新增 [`记忆分层与尘封链.md`](记忆分层与尘封链.md)——
 > **活跃区 / 存档区 / 尘封区 / 备份区四者分清**，尘封＝更新时从主链分支出去的旧版记忆链（不是备份包）；
 > 按**双时态状态**剥离而不是按时间早；能合并就归并指针、不能合并就逐字搬走留墓碑；
 > 并发撞号加 `a`/`b` 后缀不改号；索引只装指针（长备注逐字存档、原位留短索引）；
 > 常驻体检加「尘封完整性」；记忆库内部维护由智能体自主执行、汇报说人话。
 > 本版**不改**时间主轴与两跳定义，按本仓框架定名 V2.1。
+>
+> **V2.2 维护层增量（当前 · 小版本）**：新增 [`记忆增减分治.md`](记忆增减分治.md)——
+> 把小规模时够用的"只增不减"升级为**分层治理**：**增不重复的、减冗余和重复的**；
+> **时间线记忆**（日志/流水）按时间增加、**原话逐字留这里只在回忆时读**；
+> **技能记忆 / 方法记忆**避免重复项目、**只记总结后的精髓、不记原话**。
+> 并立一条关键分野：**物理同步层只补不删**（防清空连坐）≠ **内容治理层主动减冗余**（整理时做、所有存储点同时改）。
+> V2.1 讲"旧版往哪放"、V2.2 讲"什么该增该减、按哪层分治"，两层互补；
+> 本版**不改**时间主轴与两跳定义，按本仓框架定名 V2.2。
 
 ---
 
@@ -286,6 +294,7 @@ agent-memory-kit/
 ├── 加载与检索纪律.md            # 检索层：薄路径 / 索引只查不读 / 缓存不是借口 / 改文件的动手顺序（V1.3 新增）
 ├── 立体索引结构化法.md          # 结构层：一事实一正文 / 九轴倒排 / 时间主根两跳 / 冲突辨析（V2.0 新增）
 ├── 记忆分层与尘封链.md          # 维护层增量：四区分清 / 双时态剥离 / 墓碑 / 索引瘦身 / 撞号后缀（V2.1 新增）
+├── 记忆增减分治.md              # 维护层增量：增不重复减冗余 / 三层分治 / 原话归时间线 / 物理同步≠内容治理（V2.2 新增）
 ├── 索引_立体网格.example.md     # 倒排总表示例：主根引用 / 大事件目录 / 九轴指针（V2.0 新增）
 ├── MEMORY.example.md            # 主记忆模板（占位示例）
 ├── 索引_按时间.example.md
@@ -301,7 +310,7 @@ agent-memory-kit/
 
 ## 版本与演进
 
-- 当前规范版本号：`V2.1`。
+- 当前规范版本号：`V2.2`。
 - 版本历史（每个历史版本单独成目录，方便看清项目是怎么一步步长起来的）：
   - **`v0.1/`** —— 初版草稿：**多维交叉索引记忆系统**。以「时间 / 事件 / 技法」三轴索引 + 分层记忆（云端 / 用户级 / 工作区级）
     + 启动 SOP + 脱敏红线构成。此时记忆仍挂在平台账号配置目录下，**没有脱离账号的真身**，换账号即失忆。
@@ -373,6 +382,15 @@ agent-memory-kit/
     - **体检加一项**：尘封完整性（只查机制、不判内容）。
     - **权限**：记忆库内部事务由智能体自主维护，使用者只给原则性建议；汇报只讲结果、影响、风险。
     - **版本定名 V2.1**：只增分层与维护规则，核心定义未变 ⇒ 小版本；本仓版本号与具体实现侧内部版本号各自独立递增。
+  - **`V2.2`（本目录）** —— 新增**维护层增量**（[`记忆增减分治.md`](记忆增减分治.md)），
+    解决「记忆高速增长后'只增不减'太笼统、冗余堆积读不起」：
+    - **总纲**：增不重复的、减冗余和重复的。
+    - **三层分治**：时间线记忆（日志/流水）按时间增加、原话逐字留这里只在回忆时读；
+      技能记忆与方法记忆避免重复项目、只记总结精髓、不记原话（原话归时间线）。
+    - **关键分野**：物理同步层只补不删（防某存储点被清空连坐）≠ 内容治理层主动减冗余（整理时做、所有存储点同时改）；两层不互相替代。
+    - **验收**：别为瘦身而删实测知识——若已是"一事一节"的精髓结构、逐字重复为零，就没有可安全删除项。
+    - **与 V2.1 关系**：V2.1 讲旧版往哪放，V2.2 讲什么该增该减、按哪层分治；两层互补。
+    - **版本定名 V2.2**：只增维护规则，核心定义未变 ⇒ 小版本。
 - 演进约定：任何对读写纪律的修改，先在 `MEMORY.example.md` 顶部 changelog 记一笔，再改正文。
 - 欢迎 PR，但 PR 不得引入任何真实凭证或私人信息。
 
@@ -411,5 +429,11 @@ byte caps, a standing audit, and a rebuildable derived FTS5. Includes the confli
 active / archive / sealed / backup zones kept distinct, bi-temporal sealing instead of "move old files",
 merge-or-tombstone updates, `a`/`b` suffixes for concurrent ID collision, index slimming with verbatim
 archives, a sealed-integrity audit, and self-maintenance of the memory store by the agent itself.
+`V2.2` = adds the **add/drop discipline** ([`记忆增减分治.md`](记忆增减分治.md)): "append-only" is too
+coarse once memory grows fast — add what's new, drop redundant/duplicate content, and govern by layer:
+timeline logs grow in order and keep verbatim quotes (read only on recall); skill and method notes avoid
+duplicate entries and store distilled essentials, never verbatim quotes. Keeps the physical sync layer
+additive-only (no file deletion, to avoid cascading loss) distinct from the content-governance layer that
+actively removes redundancy everywhere at once.
 
 License: MIT（可改）
